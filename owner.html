@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Owner Dashboard | Sri Venkateswara Biryani Point</title>
+        <style>
+
+:root{color-scheme:light;--paper:#f5efe3;--sheet:#fffaf0;--ink:#242920;--quiet:#626355;--dark:#1d291e;--darker:#172119;--accent:#f5ba6d;--green:#375744;--brick:#8c452f;--edge:#dcd3c4;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);min-width:0}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ad572a;outline-offset:3px}h1,h2,h3,p{margin:0}p+p{margin-top:12px}h2,h3{line-height:1.15}main{width:min(1320px,calc(100% - 80px));margin:0 auto;padding:48px 0 70px;display:block}.wrap{width:min(1320px,calc(100% - 80px));margin:0 auto}.muted,small{color:var(--quiet)}.hidden,[hidden]{display:none!important}
+.sitebar{background:var(--darker);color:#fff9ee;border-bottom:1px solid #475047}.sitebar .wrap{min-height:69px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:inline-flex;gap:11px;align-items:center;text-decoration:none;font-weight:700;letter-spacing:.025em}.mark{width:34px;height:34px;border:1px solid #b6a181;border-radius:50%;display:grid;place-items:center;color:var(--accent);font:700 14px/1 var(--serif);flex:none}.site-action{font-weight:670;color:var(--accent);text-underline-offset:4px;font-size:13px;white-space:nowrap}.kicker{color:var(--brick);font-size:11px;letter-spacing:.16em;font-weight:780;text-transform:uppercase}.hero{position:relative;overflow:hidden;background:var(--dark);color:#fff9ee}.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;min-height:375px;gap:26px;padding:45px 0 47px}.hero-copy{position:relative;z-index:1;animation:arrive .55s ease-out both}.hero .kicker{color:#edbe83}.hero h1{font:400 clamp(58px,8vw,112px)/.90 var(--serif);letter-spacing:-.069em;margin:18px 0 21px;max-width:700px}.hero h1 em{font-weight:400;color:var(--accent)}.hero p:not(.kicker){color:#e5dfd1;max-width:450px;font-size:16px}.hero-jump{display:inline-flex;margin-top:22px;color:var(--accent);gap:8px;font-weight:700;text-underline-offset:4px}.hero-art{max-height:340px;width:100%;transform-origin:center;animation:art-in .75s cubic-bezier(.2,.7,.2,1) both}.stamp{stroke:#aa9369;fill:none}.ring-letter{fill:#f3bf77;font-family:var(--sans);font-size:9px;font-weight:650;letter-spacing:.35em}.steam{fill:none;stroke:#e9b574;stroke-width:1.8;stroke-linecap:round;opacity:.8;stroke-dasharray:55;animation:steam-in 1s ease-out both}.steam:nth-child(2){animation-delay:.11s}.steam:nth-child(3){animation-delay:.22s}
+@keyframes arrive{from{opacity:0;transform:translateY(11px)}to{opacity:1;transform:translateY(0)}}@keyframes art-in{from{opacity:0;transform:scale(.974)}to{opacity:1;transform:scale(1)}}@keyframes steam-in{from{opacity:0;stroke-dashoffset:35}to{opacity:.8;stroke-dashoffset:0}}@keyframes add-in{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.customer-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,358px);gap:34px;align-items:start}.menu-pane{min-width:0}.section-intro{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px;padding:0 0 13px;border-bottom:2px solid var(--ink)}.section-intro h2{margin:3px 0 0;font:400 clamp(33px,5vw,51px)/1.02 var(--serif);letter-spacing:-.045em}.section-intro>p{font-size:12px;color:var(--quiet);text-align:right;margin:0}.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;counter-reset:dishes}.menu .card{counter-increment:dishes;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:center;gap:8px 12px;min-height:142px;padding:16px;border-top:2px solid #b27a52;background:var(--sheet);transition:border-color .16s,background .16s}.menu .card::before{content:counter(dishes,decimal-leading-zero);color:var(--brick);font:750 10px/1 var(--sans);letter-spacing:.14em;grid-column:1/-1}.menu .card h3{font:400 23px/1.1 var(--serif);grid-column:1/-1}.menu .card>p:not(.price){color:var(--quiet);font-size:12px;grid-column:1/-1}.menu .card .price{font-weight:760;color:#283d2d;margin:0}.menu .card button{justify-self:end;white-space:nowrap;padding:7px 11px;font-size:12px}.cart-panel{position:sticky;top:18px;background:var(--sheet);border:1px solid var(--edge);border-top:4px solid var(--green);padding:22px;min-width:0}.cart-panel h2{font:400 33px/1.05 var(--serif);letter-spacing:-.04em;margin:6px 0 14px}.cart-panel form{margin-top:18px}.cart-panel .row{padding:9px 0;border-bottom:1px solid var(--edge)}.cart-panel strong{font-weight:760}.cart-panel #cart .row{animation:add-in .18s ease-out both}.cart-panel #sendOrder{margin-top:12px;width:100%}#setupNotice:empty,#orderMessage:empty{display:none}#setupNotice,#orderMessage{margin-top:9px;font-size:13px}#orderMessage:not(:empty){border-left:2px solid var(--green);padding-left:8px}
+button{display:inline-flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:5px;background:var(--green);color:#ffffff;padding:10px 14px;font-size:13px;font-weight:710;line-height:1.25;transition:background .17s,color .17s,border-color .17s,transform .14s;min-height:35px}button:hover:not(:disabled){background:#274534}button:active:not(:disabled){transform:scale(.975)}button.secondary{color:#293b2e;background:#efe9dd;border-color:#d5cabc}button.secondary:hover:not(:disabled){background:#e5ddcd}button[data-status="cancelled"]{color:#8b3729;background:#f8e7e0;border-color:#e6bdb1}button[data-status="cancelled"]:hover:not(:disabled){background:#f4d9ce}button.small{min-height:32px;padding:4px 9px}label{display:block;color:var(--ink);font-weight:670}input{box-sizing:border-box;width:100%;min-height:40px;padding:8px 10px;background:#fffdf8;color:var(--ink);border:1px solid #c7baaa;border-radius:5px}label>input:not([type=number]){display:block;margin-top:5px}form button{margin-top:8px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.row h3{margin:0}
+.page-footer{border-top:1px solid var(--edge);margin-top:10px}.page-footer .wrap{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:20px 0;font-size:12px;color:var(--quiet)}
+.owner{--paper:#f3f2eb;--sheet:#fffdf7;--edge:#d4d8cc}.owner-banner{background:var(--darker);color:#fff9ee;padding:26px 0 30px}.owner-banner h1{font:400 clamp(35px,6vw,59px)/1.02 var(--serif);letter-spacing:-.047em;margin:7px 0}.owner-banner .kicker{color:var(--accent)}.owner-banner .sub{color:#d8ded2;font-size:14px}.owner main{padding-top:25px}.owner main section:has(#orderForm){display:none!important}.owner main section{background:transparent;padding:0;border:0;min-width:0}.owner [id="loginForm"]{background:var(--sheet);border:1px solid var(--edge);border-top:4px solid var(--green);max-width:440px;padding:25px;margin:18px auto 32px;display:grid;gap:10px;animation:arrive .34s ease-out both}.owner #admin{animation:arrive .32s ease-out both}.owner #admin>h3{font:400 28px/1.12 var(--serif);margin:26px 0 11px}.owner #salesDay{font-weight:710;color:#4d6050;margin:13px 0 7px}.owner .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}.owner .stats>div{padding:16px;background:var(--sheet);border:1px solid var(--edge);border-top:3px solid var(--green);min-width:0}.owner .stats small{display:block;font-weight:700;margin-bottom:6px}.owner .stats h3{font:400 33px/1.05 var(--serif);color:#243e2d;font-variant-numeric:tabular-nums}.owner .stats p{font-size:12px;margin-top:7px;overflow-wrap:anywhere}.owner #salesBreakdown{font-size:13px;color:var(--quiet);margin:8px 0 16px;border-bottom:1px solid var(--edge);padding-bottom:12px}.owner #customerSearchForm{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(130px,1.35fr) auto auto;justify-content:start;gap:8px;max-width:790px;margin:10px 0}.owner #customerSearchForm button{margin:0}.owner #customerSearchForm label{font-size:13px}.owner .orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0 16px}.owner .orders>p{grid-column:1/-1}.owner .orders .card{background:var(--sheet);border:1px solid var(--edge);border-left:3px solid var(--green);padding:13px 12px;min-width:0;overflow-wrap:anywhere}.owner .orders .card>.row{gap:5px}.owner .orders .card>.row span{font-size:11px;color:#304f3b;background:#e4ece0;padding:2px 6px;border-radius:3px}.owner .orders .card p{margin:5px 0;font-size:13px}.owner .orders .card button{margin:4px 1px 0;padding:6px 9px;min-height:33px}.owner details{margin:8px 0 0;border-top:1px solid var(--edge);padding:8px 0 2px}.owner summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--green)}.owner input[type=number]{width:65px}.owner #adminMessage{overflow-wrap:anywhere}.owner .owner-note{color:var(--quiet);font-size:13px;margin:0 0 12px}
+@media (hover:hover){.menu .card:hover{border-top-color:var(--green);background:#fffdf6}}
+@media (max-width:960px){.wrap,main{width:calc(100% - 48px)}.customer-layout{gap:20px;grid-template-columns:minmax(0,1fr) minmax(245px,300px)}.hero .wrap{min-height:320px}.menu .card{padding:13px}.menu .card h3{font-size:21px}}@media(max-width:700px){.wrap,main{width:calc(100% - 32px)}.hero .wrap{grid-template-columns:1fr;gap:3px;min-height:0;padding:26px 0 20px}.hero h1{font-size:clamp(51px,12vw,74px);margin:10px 0 11px}.hero-art{max-height:190px}.customer-layout{grid-template-columns:1fr;gap:22px}.cart-panel{position:static}.section-intro{align-items:start}.section-intro>p{max-width:85px}.owner #customerSearchForm{grid-template-columns:1fr auto auto}.owner #customerSearchForm label{grid-column:1/-1}.owner .orders{grid-template-columns:1fr}.owner .stats>div{padding:11px}.owner .stats h3{font-size:26px}main{padding:25px 0 35px}}@media(max-width:370px){.menu{grid-template-columns:1fr}.hero-art{max-height:150px}.owner #customerSearchForm{grid-template-columns:1fr 1fr}.owner #customerSearchForm input{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.owner #owner:has(#admin:not(.hidden))>.owner-note{display:none}
+
+</style>
+            
+<style>
+#ownerRecovery .hidden { display: none !important; }
+#ownerRecovery form { max-width: 32rem; }
+#ownerRecovery p { max-width: 38rem; }
+#forgotPassword { margin-top: 10px; }
+</style>
+<style>
+#partnerBox { margin-block: 16px; }
+#partnerReview { border: 1px solid var(--edge); padding: 16px; border-radius: 12px; }
+#partnerBox form { max-width: 34rem; }
+#partnerBox button { margin: 4px 4px 4px 0; }
+</style>
+<style>.sitebar .brand{min-width:0}.sitebar .brand>span:last-child{font-size:clamp(12px,2vw,17px);overflow-wrap:anywhere}.sitebar .site-action{flex-shrink:0}</style>
+<style>
+.owner{--paper:#f3f6f0;--sheet:#fff;--edge:#dbe2db;--ink:#243429;--quiet:#68756b;--green:#245c3f;--dark:#173d2c;--darker:#163b2a;--accent:#efc584}
+.owner main,.owner .wrap{width:min(1220px,calc(100% - 40px))}.owner main{padding:22px 0 40px}.owner-banner{padding:15px 0 18px}.owner-banner h1{font:750 clamp(26px,4vw,42px)/1.14 var(--sans);letter-spacing:-.035em;margin:5px 0}.owner-banner .sub{font-size:13px}.owner .sitebar .wrap{min-height:60px}
+.owner #admin{animation:none}.dash-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.dash-toolbar #salesDay{margin:0}.dash-toolbar .dash-tools{display:flex;gap:8px;flex-wrap:wrap}
+.owner .stats.overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.owner .stats>div{border:1px solid var(--edge);border-radius:12px;padding:17px;box-shadow:0 3px 12px #21382b08}.owner .stats small{font-size:12px;line-height:1.4}.owner .stats h3{font:750 clamp(24px,3.2vw,36px)/1.1 var(--sans);letter-spacing:-.035em}.owner .stats .stat-primary{background:#1e533a;color:#fff;border-color:#1e533a}.owner .stats .stat-primary h3,.owner .stats .stat-primary small{color:#fff}.owner .stats .stat-primary p{color:#e8f0e8}.owner .stats .stat-secondary{background:#fbfaf2}.owner .stats .stat-desc{font-size:11px;margin:6px 0 0;color:var(--quiet)}
+.workflow-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 10px}.workflow-nav a{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--edge);border-radius:10px;padding:12px 10px;text-decoration:none;font-size:13px;font-weight:750;min-width:0}.workflow-nav a b{border-radius:50%;width:27px;height:27px;display:grid;place-items:center;background:#e5ece5;flex:none}.workflow-nav a:nth-child(1) b{background:#fff0d4;color:#98640e}.workflow-nav a:nth-child(2) b{background:#dcecf8;color:#225577}.workflow-nav a:nth-child(3) b{background:#dceee0;color:#286140}.workflow-nav a:hover{border-color:#3d8053}
+.queue-panel{background:transparent!important;margin:21px 0;scroll-margin-top:16px}.queue-head{display:flex;align-items:end;justify-content:space-between;gap:8px;border-bottom:1px solid var(--edge);padding-bottom:9px;margin-bottom:10px}.queue-head h3{font:750 20px/1.15 var(--sans);letter-spacing:-.02em}.queue-head p{font-size:12px;color:var(--quiet);margin:5px 0 0}.queue-pill{background:#e6ece7;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:750;white-space:nowrap}
+.owner .orders{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 15px}.owner .orders .order-card{border:1px solid var(--edge);border-left:4px solid #b98532;border-radius:12px;padding:15px;box-shadow:0 2px 9px #203b2610}.owner .orders .order-card[data-stage=accepted]{border-left-color:#527da2}.owner .orders .order-card[data-stage=completed]{border-left-color:#39825a}.owner .orders .order-card[data-stage=cancelled]{border-left-color:#b89c96}.owner .order-card .order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.owner .order-head h4{font-size:17px;line-height:1.25;margin:0;font-weight:750;overflow-wrap:anywhere}.owner .order-card .order-meta{color:var(--quiet);font-size:11px;margin:6px 0 9px}.status-badge{border-radius:999px;padding:4px 8px;background:#f7e9cd;color:#7e5317;font-size:11px;white-space:nowrap;font-weight:750}.status-badge.accepted{background:#e1edf7;color:#305c7e}.status-badge.completed{background:#dbefde;color:#236242}.status-badge.cancelled{background:#f4e7e3;color:#954e40}.order-lines{display:grid;gap:0;border-top:1px solid #edf0eb}.order-line{display:flex;justify-content:space-between;gap:7px;padding:8px 0;border-bottom:1px solid #edf0eb;font-size:13px}.order-line strong{white-space:nowrap;color:#28573b}.order-line small{display:block;font-size:11px}.order-total{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:10px 0 4px}.order-total b{font-size:23px;color:#22593a}.order-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.owner .orders .order-actions button{flex:1;min-height:44px;margin:0;font-size:14px}.owner .orders .order-actions button[data-status=cancelled]{flex:0 0 auto;min-width:90px}.empty-queue{background:#fff;border:1px dashed #d0d9d0;padding:16px;border-radius:10px;color:var(--quiet);font-size:13px}.owner details.history-panel{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:13px 15px;margin:13px 0}.owner .history-panel>summary{font-size:15px}.owner #customerSearchForm{max-width:none}.owner #salesBreakdown{border:0;padding:0;margin:10px 0}.owner .payment-note{font-size:12px;color:var(--quiet);margin:6px 0}.owner #ordersRefreshed{font-size:12px}.owner .order-card details{border-top:1px solid #edf0eb}.owner #adminMessage:not(:empty){padding:12px;background:#fff5dd;border:1px solid #efddae;border-radius:10px}
+@media(max-width:760px){.owner main,.owner .wrap{width:calc(100% - 28px)}.owner .stats.overview{grid-template-columns:1fr 1fr;gap:8px}.owner .stats>div{padding:13px}.owner .orders{grid-template-columns:1fr}.owner .workflow-nav{gap:6px}.workflow-nav a{gap:4px;padding:9px 6px;font-size:11px;line-height:1.3}.workflow-nav a b{width:22px;height:22px}.owner .dash-tools button{min-height:40px}.owner .queue-head h3{font-size:18px}.owner .stats h3{font-size:26px}.owner .orders .order-card{padding:12px}.owner .status-badge{white-space:normal}.owner #customerSearchForm{grid-template-columns:1fr 1fr}.owner #customerSearchForm input{grid-column:1/-1}}
+</style>
+<style>.order-line .line-food{display:flex;align-items:center;gap:8px;min-width:0}.order-line .line-food img{width:50px;height:43px;object-fit:cover;border-radius:7px;border:1px solid #d9e0da;flex:none;background:#eef0e8}.owner .order-card .view-order{margin:8px 0 0;min-height:42px;width:100%;font-weight:700}.owner #ownerFoodDialog{border:0;border-radius:15px;background:#fff;color:#243429;max-width:min(760px,calc(100% - 20px));max-height:86vh;width:100%;padding:18px 16px;box-shadow:0 18px 65px #12331d60}.owner #ownerFoodDialog::backdrop{background:#0e241dbb}.owner .dialog-head{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:10px}.owner .dialog-head h2{font:750 22px/1.2 var(--sans)}.owner .dialog-head button{min-width:44px;min-height:44px}.owner .order-food-group{border:1px solid var(--edge);padding:12px;border-radius:10px;margin:10px 0}.owner .order-food-group h3{font:750 17px/1.2 var(--sans);margin:0 0 10px}.owner .view-cover{width:100%;max-height:200px;object-fit:contain;background:#f3f5ed;border-radius:8px}.owner .food-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.owner .food-details figure{margin:0;border:1px solid #edf0eb;border-radius:7px;overflow:hidden}.owner .food-details img{width:100%;height:100px;object-fit:cover;display:block}.owner .food-details figcaption{padding:7px;font-size:12px}.owner .view-meta{font-size:12px;color:var(--quiet);margin:5px 0 10px}</style><style>.payment-tag{background:#f0f2eb;border:1px solid #dce2d6;border-radius:7px;padding:7px 9px;font-size:12px;line-height:1.4;margin:8px 0}.payment-tag.recorded{background:#e6f3e6;color:#285b3b}.owner #paymentDialog{border:0;border-radius:14px;max-width:min(470px,calc(100% - 20px));width:100%;padding:20px;background:#fff;color:var(--ink);box-shadow:0 18px 65px #12331d60}.owner #paymentDialog::backdrop{background:#0e241dbb}.payment-options{display:grid;gap:8px;margin-top:15px}.payment-options button{min-height:45px;font-size:14px}.owner .orders .record-payment{width:100%;min-height:40px}</style><style>.owner .pickup-order-code{color:#235438;background:#edf5ea;border:1px dashed #a0c29f;padding:7px 9px;border-radius:7px;font-size:12px!important;font-weight:650;overflow-wrap:anywhere}.owner .pickup-order-code strong{font-variant-numeric:tabular-nums;letter-spacing:.03em}.owner .history-panel[open]{margin:16px 0}</style><style>.owner #acceptPaymentDialog{border:0;border-radius:14px;max-width:min(470px,calc(100% - 20px));width:100%;padding:20px;background:#fff;color:var(--ink);box-shadow:0 18px 65px #12331d60}.owner #acceptPaymentDialog::backdrop{background:#0e241dbb}.owner #acceptPaymentDialog button.preferred{outline:3px solid #e3b460;outline-offset:2px}</style><style>.preferred-payment{padding:9px;border:1px solid #d8e1e7;border-radius:8px;background:#f4f7fb;margin:9px 0}.preferred-payment small{font-size:12px;font-weight:700;display:block;margin-bottom:5px;color:#36546f}.preferred-payment .pay-method-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px}.owner .orders .pay-method-buttons button{padding:9px;min-height:42px;border:1px solid #9aafc4;background:#fff;color:#304e67;font-weight:750;margin:0}.owner .orders .pay-method-buttons .chosen{background:#1e65b4;border-color:#1e65b4;color:#fff}.owner .orders .pay-method-buttons .chosen:hover{background:#155398}.preferred-payment .method-note{font-size:11px;color:#4c5c69;margin:6px 0 0}</style><style>
+.owner #ownerFoodItems{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.owner #ownerFoodItems .order-food-group{min-width:0;margin:0;padding:8px;display:flex;flex-direction:column;gap:7px;overflow-wrap:anywhere;background:#f9fbf7}
+.owner #ownerFoodItems .order-food-group h3{font:750 14px/1.3 var(--sans);margin:0;min-width:0}
+.owner #ownerFoodItems .view-cover{width:100%;height:120px;object-fit:contain;background:#e9ede4;border-radius:7px;display:block;order:-1}
+@media(max-width:760px){.owner #ownerFoodItems{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.owner #ownerFoodItems .view-cover{height:94px}.owner #ownerFoodItems .order-food-group h3{font-size:13px}.owner #ownerFoodDialog{padding:13px;max-height:84vh}}
+</style><style>@media(max-width:760px){.owner .order-card .order-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border-top:0;margin-top:9px}.owner .order-card .order-line{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:7px;background:#f8faf6;border:1px solid #e0e6dc;border-radius:8px;min-width:0}.owner .order-card .line-food{display:flex;flex-direction:column;align-items:stretch;gap:4px;font-size:12px;line-height:1.3}.owner .order-card .line-food img{width:100%;height:64px;object-fit:contain;background:#eef1e8;flex:none}.owner .order-card .order-line strong{font-size:12px;white-space:normal}}</style></head>
+            <body class="owner">
+            <header class="sitebar"><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true">SV</span><span>Sri Venkateswara Biryani Point</span></span><a class="site-action" href="index.html">Customer page&nbsp; ↗</a></div></header><section class="owner-banner"><div class="wrap"><p class="kicker">Staff access</p><h1>Owner dashboard</h1><p class="sub">Orders, daily sales and returns.</p></div></section>
+            <main><div hidden inert aria-hidden="true">
+                <section><h2>On the menu</h2><p class="muted">Prices in Indian rupees. Items without a confirmed price are not yet available to order.</p><div id="menu" class="grid"></div></section>
+                <aside class="panel"><h2>Your cart</h2><div id="cart"></div><div class="row"><strong>Total</strong><strong id="total">₹0</strong></div><form id="orderForm"><label for="customerName">Full name</label><input id="customerName" autocomplete="name" maxlength="100" required placeholder="Your full name"><button id="sendOrder" type="submit">Send request</button></form><p id="orderMessage" role="status" class="muted"></p></aside>
+
+                </div>
+                <section id="owner" aria-label="Owner controls"><p class="owner-note">Sign in to manage orders.</p><p id="setupNotice" class="notice"></p>
+                <form id="loginForm"><label for="email">Owner email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button type="submit">Sign in</button></form>
+
+                <div id="ownerRecovery">
+                  <button id="forgotPassword" class="secondary" type="button" disabled>Forgot password?</button>
+                  <form id="requestResetForm" class="hidden">
+                    <label for="resetEmail">Owner email</label>
+                    <input id="resetEmail" type="email" autocomplete="username" required>
+                    <button id="sendReset" type="submit">Send reset link</button>
+                    <button id="backToLogin" type="button" class="secondary">Back to sign in</button>
+                  </form>
+                  <form id="newPasswordForm" class="hidden">
+                    <label for="newOwnerPassword">New password</label>
+                    <input id="newOwnerPassword" type="password" autocomplete="new-password" minlength="8" required>
+                    <label for="confirmOwnerPassword">Confirm new password</label>
+                    <input id="confirmOwnerPassword" type="password" autocomplete="new-password" minlength="8" required>
+                    <button id="saveOwnerPassword" type="submit">Save new password</button>
+                  </form>
+                  <p id="resetMessage" class="muted" role="status"></p>
+                  <a id="returnToSignIn" class="hidden" href="./owner.html">Go to sign in</a>
+                </div>
+
+                <section id="partnerBox" aria-label="Partner access">
+                  <button id="partnerOpen" class="secondary hidden" type="button">Request Partner Access</button>
+                  <form id="partnerSignup" class="hidden">
+                    <label for="partnerEmail">Partner email</label>
+                    <input id="partnerEmail" type="email" autocomplete="username" required>
+                    <label for="partnerPassword">Choose your own password</label>
+                    <input id="partnerPassword" type="password" autocomplete="new-password" minlength="8" required>
+                    <button type="submit">Verify email to request access</button>
+                    <button class="secondary" id="partnerBack" type="button">Back</button>
+                  </form>
+                  <div id="partnerWait" class="hidden">
+                    <button type="button" id="partnerAsk">Send or retry access request</button>
+                    <button type="button" class="secondary" id="partnerRefresh">Check approval</button>
+                    <button type="button" class="secondary" id="partnerOut">Sign out</button>
+                  </div>
+                  <div id="partnerReview" class="hidden">
+                    <h3>Partner access</h3>
+                    <form id="partnerEligible">
+                      <label for="eligibleEmail">Allow only this partner email to request access</label>
+                      <input id="eligibleEmail" type="email" maxlength="254" required>
+                      <button type="submit">Save allowed email</button>
+                      <button id="partnerReopen" type="button" class="secondary">Reopen after rejection or removal</button>
+                    </form>
+                    <div id="partnerList"></div>
+                  </div>
+                  <p class="muted" id="partnerMessage" role="status"></p>
+                </section>
+                <p id="adminMessage" role="status" class="muted"></p><div id="admin" class="hidden">
+<div class="dash-toolbar"><div><p class="kicker">Today's overview</p><p id="salesDay" class="muted"></p></div><div class="dash-tools"><button type="button" id="refreshOrders" class="secondary">Refresh</button><button type="button" id="restartDashboard" class="secondary" disabled>Restart</button><button id="logout" class="secondary">Sign out</button></div></div>
+<div class="stats overview"><div class="stat-primary"><small>Total sales / మొత్తం అమ్మకాలు</small><h3 id="salesTotal">₹0</h3><p>Collected minus returns</p></div><div><small>Customers / కస్టమర్లు</small><h3 id="customerCount">0</h3><p class="stat-desc">Accepted + collected requests</p></div><div><small>Packets / మొత్తం ఐటమ్స్</small><h3 id="packetCount">0</h3><p class="stat-desc">Total quantity in accepted orders</p></div><div><small>Collected / తీసుకున్నవి</small><h3 id="salesCount">0</h3><p class="stat-desc">Completed orders</p></div></div>
+<div id="paymentOverview"><div class="queue-head"><div><h3>Payment summary</h3><p>Cash &amp; online payment tracking</p></div></div><div class="stats overview"><div><small>Cash total</small><h3 id="cashValue">₹0</h3><p id="cashCount" class="stat-desc">0 recorded cash payments</p></div><div><small>UPI / Online total</small><h3 id="onlineValue">₹0</h3><p id="onlineCount" class="stat-desc">0 manually verified UPI payments</p></div><div><small>Total received</small><h3 id="paymentTotal">₹0</h3><p class="stat-desc">Recorded cash + verified UPI</p></div><div><small>Unclassified sales</small><h3 id="unclassifiedValue">—</h3><p class="stat-desc">Payment method not recorded</p></div></div><p class="payment-note">Payment totals are gross collected amounts before returns. UPI must be checked manually until the gateway is connected. Unrecorded legacy sales are shown separately.</p></div>
+<p id="salesBreakdown" class="muted"></p>
+<details class="history-panel" open><summary>Order ID / Customer search</summary><form id="customerSearchForm" class="row"><label for="customerSearch">Search order ID or customer name</label><input id="customerSearch" type="search" maxlength="100" placeholder="58321 or Siva"><button type="submit">Search</button><button type="button" id="clearCustomerSearch" class="secondary">Clear</button></form><p id="customerSearchMessage" class="muted" role="status"></p><div id="customerResults" class="orders"></div></details><nav class="workflow-nav" aria-label="Order workflow"><a href="#acceptedQueue"><b id="acceptedCount">0</b>Accepted / Collect</a><a href="#newQueue"><b id="pendingCount">0</b>New orders</a><a href="#collectedQueue"><b id="completedCount">0</b>Collected</a></nav>
+<p id="ordersRefreshed" class="muted" role="status"></p>
+<section class="queue-panel" id="acceptedQueue"><div class="queue-head"><div><h3>Accepted · సిద్ధం చేయండి</h3><p>Mark collected only after payment and collection. No second confirmation.</p></div><span class="queue-pill">Step 2</span></div><p id="collectedCustomersCount" class="muted"></p><div id="acceptedCustomers" class="orders"></div></section>
+<section class="queue-panel" id="newQueue"><div class="queue-head"><div><h3>New orders · కొత్త ఆర్డర్లు</h3><p>Review incoming orders and accept or cancel.</p></div><span class="queue-pill">Step 1</span></div><div id="orders" class="orders"></div></section>
+<section class="queue-panel" id="collectedQueue"><div class="queue-head"><div><h3>Collected · పూర్తయినవి</h3><p>Completed orders and returns.</p></div><span class="queue-pill">Step 3</span></div><div id="completedOrders" class="orders"></div></section>
+<details class="history-panel"><summary>Cancelled orders</summary><div id="cancelledOrders" class="orders"></div></details>
+<details id="earlierOrders" hidden><summary>Earlier open requests</summary><div id="earlierOrderList" class="orders"></div></details>
+
+<details class="history-panel"><summary>Sales details &amp; latest transaction</summary><div class="stats"><div><small>Last completed transaction</small><h3 id="lastTransactionAmount">—</h3><p id="lastTransactionDetails" class="muted">No completed orders yet.</p></div><div><small>Latest non-cancelled request</small><h3 id="latestRequestAmount">—</h3><p id="latestRequestDetails" class="muted">No requests yet.</p></div></div><p id="soldItems" class="muted"></p></details>
+</div></section>
+                </main>
+                <footer class="page-footer"><div class="wrap"><strong>Sri Venkateswara Biryani Point</strong><span>Owner workspace</span></div></footer>
+<dialog id="ownerFoodDialog" aria-labelledby="ownerFoodTitle"><div class="dialog-head"><div><h2 id="ownerFoodTitle">Order items</h2><p id="ownerFoodMeta" class="view-meta"></p></div><button type="button" class="secondary" id="ownerFoodClose" aria-label="Close item view">✕</button></div><div id="ownerFoodItems"></div></dialog><dialog id="paymentDialog" aria-labelledby="paymentTitle"><div class="dialog-head"><h2 id="paymentTitle">Record payment</h2><button type="button" class="secondary" id="paymentClose" aria-label="Close payment dialog">✕</button></div><p id="paymentPrompt"></p><p class="muted">Select Cash or UPI only after confirming the payment in person or in your UPI app. This does not charge the customer.</p><div class="payment-options"><button type="button" data-choose-payment="cash">Cash received / నగదు</button><button type="button" data-choose-payment="upi">UPI verified / ఆన్లైన్</button><button type="button" data-choose-payment="unknown" class="secondary">Not recorded yet</button><button type="button" class="secondary" id="paymentCancel">Go back</button></div></dialog><dialog id="acceptPaymentDialog" aria-labelledby="acceptPaymentTitle"><div class="dialog-head"><h2 id="acceptPaymentTitle">Confirm payment preference</h2><button type="button" class="secondary" id="acceptPaymentClose" aria-label="Close">✕</button></div><p id="acceptPaymentPrompt"></p><p class="muted">Choose how this customer plans to pay; no money is marked received yet.</p><div class="payment-options"><button type="button" data-accept-method="cash">Accept · Cash</button><button type="button" data-accept-method="upi">Accept · UPI</button><button type="button" data-accept-method="unknown" class="secondary">Accept · Not selected</button><button type="button" class="secondary" id="acceptPaymentBack">Go back</button></div></dialog><script type="module">
+// Add the Supabase project URL and public publishable (or anon) key; see SETUP.md.
+const config = { url: "https://odblqnbgikktwelrykij.supabase.co", key: "sb_publishable_V0pPDm2F_vanDJcjcrjXUw_V2OhqMWL" };
+                const menu = [{"id": "sv_rice", "name": "Biryani Rice with Curry", "price": 120}, {"id": "sv_fry", "name": "Fry Piece Biryani", "price": 150}, {"id": "sv_combo", "name": "Family Pack + 500 ml Drink", "price": 450}, {"id": "sv_dum", "name": "Dum Biryani", "price": 150}, {"id": "sv_joint", "name": "Fry Piece with Joint Biryani", "price": 200}, {"id": "fried", "name": "Fried Rice", "price": 100}, {"id": "noodles", "name": "Noodles", "price": 100}, {"id": "b120", "name": "Biryani with curry", "price": 120}, {"id": "b150", "name": "Biryani with leg", "price": 150}, {"id": "leg", "name": "Leg piece", "price": 50}, {"id": "family", "name": "Family pack", "price": 400}, {"id": "prawns", "name": "Prawns fry", "price": 100}, {"id": "sv_chicken_fried", "name": "Chicken Fried Rice (Basmati)", "price": 100}, {"id": "sv_egg_fried", "name": "Egg Fried Rice (Basmati)", "price": 90}, {"id": "sv_chicken_noodles", "name": "Chicken Noodles", "price": 100}, {"id": "sv_egg_noodles", "name": "Egg Noodles", "price": 90}];
+                const $ = id => document.getElementById(id);
+                const activeMenu = menu.filter(i => ["sv_rice", "sv_fry", "sv_combo", "sv_dum", "sv_joint", "sv_chicken_fried", "sv_egg_fried", "sv_chicken_noodles", "sv_egg_noodles"].includes(i.id));
+                const qty = Object.fromEntries(activeMenu.filter(i => i.price).map(i => [i.id, 0]));
+                let fb = null, stopOrders = null;
+                const money = n => "₹" + n;
+                const escapeHTML = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+                const amount = () => activeMenu.reduce((sum, i) => sum + (i.price || 0) * (qty[i.id] || 0), 0);
+                function renderMenu() { $("menu").innerHTML = activeMenu.map(i => `<article class="card"><h3>${i.name}</h3><p>${i.price ? "Available for collection" : "Price to be confirmed"}</p><p class="price">${i.price ? money(i.price) : "Coming soon"}</p><button data-add="${i.id}" ${i.price ? "" : "disabled"}>Add to cart</button></article>`).join(""); }
+                function renderCart() { const chosen = activeMenu.filter(i => qty[i.id] > 0); $("cart").innerHTML = chosen.length ? chosen.map(i => `<div class="row"><span>${i.name} × ${qty[i.id]}</span><span><button type="button" class="small secondary" data-id="${i.id}" data-delta="-1">−</button> <button type="button" class="small secondary" data-id="${i.id}" data-delta="1">+</button></span></div>`).join("") : '<p class="muted">Your cart is empty.</p>'; $("total").textContent = money(amount()); $("sendOrder").disabled = !fb || !chosen.length; }
+                $("menu").addEventListener("click", e => { const id = e.target.dataset.add; if (id in qty) { qty[id] = Math.min(50, qty[id] + 1); renderCart(); } });
+                $("cart").addEventListener("click", e => { const id = e.target.dataset.id; if (id in qty) { qty[id] = Math.max(0, Math.min(50, qty[id] + Number(e.target.dataset.delta))); renderCart(); } });
+                renderMenu(); renderCart();
+$("setupNotice").textContent = "Live orders are disabled until Supabase is configured. See SETUP.md.";
+$("loginForm").querySelector("button").disabled = true;
+$("orderMessage").textContent = "Live ordering is not configured yet.";
+async function submitOrder(e) {
+    e.preventDefault();
+    const name = $("customerName").value.trim();
+    if (!fb || !name || !amount()) return;
+    $("sendOrder").disabled = true;
+    document.querySelectorAll("#menu button, #cart button").forEach(b => b.disabled = true);
+    try {
+        // Keep the original required keys and send extra items only if ordered.
+        const orderQty = { b120: 0, b150: 0, leg: 0 };
+        for (const item of activeMenu) {
+            if (!Object.hasOwn(orderQty, item.id) && qty[item.id] > 0) orderQty[item.id] = qty[item.id];
+        }
+        const { error } = await fb.from("orders").insert({ name, qty: orderQty, total: amount() });
+        if (error) throw error;
+        Object.keys(qty).forEach(k => qty[k] = 0);
+        $("orderForm").reset();
+        $("orderMessage").textContent = "Request sent. Please wait to be called.";
+    } catch (err) {
+        const code = err?.code;
+        console.error("Order submission failed", code || "network", err?.message || "No error detail");
+        const guidance = code === "23514"
+            ? "The order does not match the current menu settings. Ask the shop to update its database."
+            : ["42501", "PGRST205", "42P01"].includes(code)
+                ? "Online ordering is not set up correctly. Please let the shop know."
+                : "Please check your connection and try again.";
+        $("orderMessage").textContent = "Could not send. " + guidance;
+    }
+    finally { renderMenu(); renderCart(); }
+}
+$("orderForm").addEventListener("submit", submitOrder);
+let returnsAvailable = false;
+function returnedCounts(order) {
+    const counts = {};
+    for (const r of order.biryani_order_returns || []) {
+        for (const item of menu) counts[item.id] = (counts[item.id] || 0) + (Number(r.qty?.[item.id]) || 0);
+    }
+    return counts;
+}
+const orderFoodData={"sv_rice": {"photo": "riceServing.jpg", "parts": []}, "sv_fry": {"photo": "fryServing.jpg", "parts": []}, "sv_combo": {"photo": "familyServing.jpg", "parts": []}, "sv_dum": {"photo": "biryani.jpg", "parts": []}, "sv_joint": {"photo": "jointServing.png", "parts": []}, "sv_chicken_fried": {"photo": "fried.jpg", "parts": []}, "sv_egg_fried": {"photo": "eggFried.jpg", "parts": []}, "sv_chicken_noodles": {"photo": "noodles.jpg", "parts": []}, "sv_egg_noodles": {"photo": "eggNoodles.jpg", "parts": []}, "b120": {"photo": "riceServing.jpg", "parts": []}, "b150": {"photo": "fryServing.jpg", "parts": []}, "leg": {"photo": "leg.jpg", "parts": []}, "family": {"photo": "familyServing.jpg", "parts": []}, "prawns": {"photo": "prawn.jpg", "parts": []}, "fried": {"photo": "fried.jpg", "parts": []}, "noodles": {"photo": "noodles.jpg", "parts": []}};
+const displayedOrders=new Map();
+let recentlyAcceptedId=null;
+const photoFor=id=>orderFoodData[id]?.photo;
+function viewOrderItems(order){
+ const items=menu.filter(i=>Number(order.qty?.[i.id])>0);
+ $("ownerFoodTitle").textContent=order.name+" · Order items";
+ $("ownerFoodMeta").textContent=items.reduce((sum,i)=>sum+Number(order.qty[i.id]),0)+" packets · "+money(order.total)+(order.pickup_code?" · "+order.pickup_code:"");
+ $("ownerFoodItems").innerHTML=items.map(i=>{
+  const data=orderFoodData[i.id], parts=[];
+  return '<article class="order-food-group"><h3>'+escapeHTML(i.name)+' × '+Number(order.qty[i.id])+'</h3>'+(data?'<img class="view-cover" loading="lazy" src="photos/'+escapeHTML(data.photo)+'" alt="'+escapeHTML(i.name)+'">':'')+(parts.length?'<div class="food-details">'+parts.map(([name,file])=>'<figure><img loading="lazy" src="photos/'+escapeHTML(file)+'" alt="'+escapeHTML(name)+'"><figcaption>'+escapeHTML(name)+'</figcaption></figure>').join("")+'</div>':'')+'</article>';
+ }).join("");
+ const dialog=$("ownerFoodDialog");if(!dialog.open)dialog.showModal();
+}
+$("ownerFoodClose").addEventListener("click",()=>$("ownerFoodDialog").close());
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-view-order]");if(b&&displayedOrders.has(b.dataset.viewOrder))viewOrderItems(displayedOrders.get(b.dataset.viewOrder));});
+function renderOrder(o) {
+    displayedOrders.set(String(o.id),o);
+    const returned = returnedCounts(o);
+    const bought = menu.filter(i => Number(o.qty?.[i.id]) > 0);
+    const items = bought.map(i => escapeHTML(i.name) + " × " + Number(o.qty[i.id])
+        + (returned[i.id] ? " (" + returned[i.id] + " returned)" : "")).join(", ");
+    const returnedAmount = (o.biryani_order_returns || []).reduce((sum, r) => sum + Number(r.amount || 0), 0);
+    const remaining = bought.filter(i => Number(o.qty[i.id]) > (returned[i.id] || 0));
+    const returnedSummary = returnedAmount
+        ? '<p class="muted">Returned: ' + money(returnedAmount) + ' · Net order: ' + money(o.total - returnedAmount) + '</p>'
+        : '';
+    const returnForm = returnsAvailable && o.status === "completed" && remaining.length
+        ? '<details><summary>Record returned items</summary>' + remaining.map(i => {
+            const max = Number(o.qty[i.id]) - (returned[i.id] || 0);
+            return '<label class="row"><span>' + escapeHTML(i.name) + ' (' + money(i.price - (o.promo_code==="SAVE20"?(Number(o.promo_version)===2&&/fried|noodles/.test(i.id)?10:20):0)) + ' each; '
+                + max + ' left)</span><input aria-label="Returned quantity for ' + escapeHTML(i.name)
+                + '" type="number" min="0" max="' + max + '" step="1" value="0" data-unit="' + (i.price - (o.promo_code==="SAVE20"?(Number(o.promo_version)===2&&/fried|noodles/.test(i.id)?10:20):0)) + '" data-return-item="' + i.id + '"></label>';
+        }).join("") + '<button type="button" class="secondary" data-record-return="selected" data-id="'
+        + escapeHTML(o.id) + '">Record selected return</button> '
+        + '<button type="button" class="secondary" data-record-return="all" data-id="' + escapeHTML(o.id)
+        + '">Return all remaining</button></details>' : "";
+    const id = escapeHTML(o.id);
+    const actions = o.status === "pending"
+        ? '<button type="button" data-id="' + id + '" data-previous="pending" data-status="accepted">Accept</button> '
+          + '<button type="button" class="secondary" data-id="' + id + '" data-previous="pending" data-status="cancelled">Cancel</button>'
+        : o.status === "accepted"
+            ? '<button type="button" data-id="' + id + '" data-previous="accepted" data-status="completed">Mark collected</button> '
+              + '<button type="button" class="secondary" data-id="' + id + '" data-previous="accepted" data-status="cancelled">Cancel</button>' 
+            : "";
+    const statusLabels={pending:"New",accepted:"Accepted",completed:"Collected",cancelled:returnedAmount?"Fully returned":"Cancelled"};
+    const label=statusLabels[o.status]||o.status;
+    const method=o.payment_method==="cash"?"Cash received":o.payment_method==="upi"?"UPI manually verified":"Payment method not recorded";
+    const preference=o.requested_payment_method==="cash"?"Cash at shop":o.requested_payment_method==="upi"?"UPI at shop": "Not selected";
+    const preferenceTag=(o.status==="pending"||o.status==="accepted")?'<div class="preferred-payment"><small>Payment method · select / change before collection</small><div class="pay-method-buttons">'+["cash","upi"].map(m=>'<button type="button" data-method-choice="'+m+'" data-order="'+escapeHTML(o.id)+'" aria-pressed="'+(o.requested_payment_method===m)+'" class="'+(o.requested_payment_method===m?'chosen':'')+'">'+(m==="cash"?"Cash":"UPI")+'</button>').join("")+'</div><p class="method-note">Selected payment method is not yet received. Verify before Mark collected.</p></div>':'';
+
+    const paymentTag=(o.status==="completed"||o.payment_method)?'<p class="payment-tag '+(o.payment_method?'recorded':'')+'">'+escapeHTML(method)+'</p>':'';
+    const paymentButton=o.status==="completed"&&!o.payment_method?'<button type="button" class="secondary record-payment" data-record-payment="'+escapeHTML(o.id)+'">'+(o.payment_method?'Change payment method':'Record payment method')+'</button>':'';
+
+    const date=o.created_at?new Date(o.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}):"";
+    const unit=i=>i.price-(o.promo_code==="SAVE20"?(Number(o.promo_version)===2&&/fried|noodles/.test(i.id)?10:20):0);
+    const lines=bought.map(i=>'<div class="order-line"><span class="line-food">'+(photoFor(i.id)?'<img loading="lazy" src="photos/'+escapeHTML(photoFor(i.id))+'" alt="">':'')+'<span>'+escapeHTML(i.name)+(returned[i.id]?'<small>Returned: '+returned[i.id]+'</small>':'')+'</span></span><strong>× '+Number(o.qty[i.id])+' · '+money(unit(i)*Number(o.qty[i.id]))+'</strong></div>').join("");
+    return '<article class="card order-card" data-stage="'+escapeHTML(o.status)+'"><div class="order-head"><h4>'+escapeHTML(o.name)+'</h4><span class="status-badge '+escapeHTML(o.status)+'">'+escapeHTML(label)+'</span></div><p class="order-meta">'+escapeHTML(date)+' · #'+escapeHTML(String(o.id).slice(-8))+'</p>'+(o.pickup_code?'<p class="pickup-order-code">Pickup code: <strong>'+escapeHTML(o.pickup_code)+'</strong></p>':'')+'<div class="order-lines">'+lines+'</div><div class="order-total"><span>Order total</span><b>'+money(Number(o.total)||0)+'</b></div>'+(o.promo_code==="SAVE20"?'<p class="muted">SAVE20 · discount applied</p>':"")+returnedSummary+preferenceTag+paymentTag+paymentButton+'<button type="button" class="secondary view-order" data-view-order="'+escapeHTML(o.id)+'">View items / చూడండి</button>'+(actions?'<div class="order-actions">'+actions+'</div>':'')+returnForm+'</article>';
+
+}
+function salesDay(now = new Date()) {
+    const values = Object.fromEntries(new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(now).map(part => [part.type, part.value]));
+    const start = new Date(values.year + "-" + values.month + "-" + values.day + "T00:00:00+05:30");
+    return { start, baseStart: start, end: new Date(start.getTime() + 86400000) };
+}
+function applyRestart(day, stamp) {
+    const restart = new Date(stamp);
+    if (stamp && restart >= day.baseStart && restart < day.end) {
+        return { ...day, start: restart, restart, restartISO: stamp };
+    }
+    return day;
+}
+function renderOrders(rows, canTrackCompletion, day, refunds) {
+    const today = value => Date.parse(value) >= day.start.getTime() && Date.parse(value) < day.end.getTime();
+    const todaysRequests = rows.filter(o => today(o.created_at));
+    const earlierOpen = rows.filter(o => Date.parse(o.created_at) < day.start.getTime()
+        && (o.status === "pending" || o.status === "accepted"));
+    const completed = rows.filter(o => (o.status === "completed" || (o.biryani_order_returns || []).some(r => r.is_full))
+        && today(o.completed_at || o.created_at));
+    const gross = completed.reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const refunded = refunds.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+    $("salesDay").textContent = day.start.toLocaleDateString("en-IN", {
+        timeZone: "Asia/Kolkata", dateStyle: "long"
+    }) + " (IST)" + (day.restart
+        ? " · Since restart at " + day.restart.toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })
+        : "");
+    $("salesCount").textContent = completed.filter(o => o.status === "completed").length;
+    $("salesTotal").textContent = money(gross - refunded);
+    $("salesBreakdown").textContent = "Collected: " + money(gross) + " · Returns recorded: " + money(refunded);
+    const counted=rows.filter(o=>(o.status==="accepted"||o.status==="completed")&&(today(o.created_at)||(o.status==="completed"&&today(o.completed_at))));
+    $("customerCount").textContent=counted.length;
+    $("packetCount").textContent=counted.reduce((sum,o)=>sum+Object.values(o.qty||{}).reduce((n,v)=>n+(Number(v)||0),0),0);
+    const cash=completed.filter(o=>o.payment_method==="cash"),upi=completed.filter(o=>o.payment_method==="upi");
+    const totalFor=list=>list.reduce((sum,o)=>sum+Number(o.total||0),0);
+    const cashAmount=totalFor(cash),upiAmount=totalFor(upi);
+    $("cashValue").textContent=money(cashAmount);$("cashCount").textContent=cash.length+" cash payments";
+    $("onlineValue").textContent=money(upiAmount);$("onlineCount").textContent=upi.length+" manually verified UPI payments";
+    $("paymentTotal").textContent=money(cashAmount+upiAmount);
+    $("unclassifiedValue").textContent=money(gross-cashAmount-upiAmount);
+
+    const pending=rows.filter(o=>o.status==="pending"), accepted=rows.filter(o=>o.status==="accepted").sort((a,b)=>Number(String(b.id)===recentlyAcceptedId)-Number(String(a.id)===recentlyAcceptedId)), collected=completed.filter(o=>o.status==="completed"), cancelled=rows.filter(o=>o.status==="cancelled"&&(today(o.created_at)||today(o.completed_at)));
+    const fill=(id,list,message)=>{$(id).innerHTML=list.length?list.map(renderOrder).join(""):'<p class="empty-queue">'+message+'</p>';};
+    $("pendingCount").textContent=pending.length;
+    $("acceptedCount").textContent=accepted.length;
+    $("completedCount").textContent=collected.length;
+    $("collectedCustomersCount").textContent=accepted.length+" orders waiting for collection";
+    fill("orders",pending,"No new orders right now.");
+    fill("acceptedCustomers",accepted,"No orders waiting for collection.");
+    fill("completedOrders",collected,"No collected orders today.");
+    fill("cancelledOrders",cancelled,"No cancelled orders today.");
+
+    const dateValue = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : -Infinity;
+    const kept = completed.filter(o => o.status === "completed");
+    const lastCompleted = kept.filter(o => Number.isFinite(dateValue(o.completed_at)))
+        .sort((a, b) => dateValue(b.completed_at) - dateValue(a.completed_at)
+            || dateValue(b.created_at) - dateValue(a.created_at))[0];
+    const latestCompletedRequest = kept[0];
+    const transaction = lastCompleted || latestCompletedRequest;
+    const latest = todaysRequests.find(o => o.status !== "cancelled");
+    const itemsFor = o => menu.filter(i => Number(o.qty?.[i.id]) > 0)
+        .map(i => i.name + " × " + Number(o.qty[i.id])).join(", ");
+    const timeFor = value => Number.isFinite(dateValue(value)) ? new Date(value).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) : "";
+    const summary = (o, extra) => [o.name, itemsFor(o), extra].filter(Boolean).join(" · ");
+
+    $("lastTransactionAmount").textContent = transaction
+        ? money(Number(transaction.total) - (transaction.biryani_order_returns || []).reduce((sum, r) => sum + Number(r.amount || 0), 0))
+        : "—";
+    $("lastTransactionDetails").textContent = !transaction ? "No completed orders today."
+        : lastCompleted ? summary(transaction, "Completed: " + timeFor(transaction.completed_at))
+            : summary(transaction, "Completion time unavailable; using the order’s date.");
+    $("latestRequestAmount").textContent = latest ? money(Number(latest.total) || 0) : "—";
+    $("latestRequestDetails").textContent = latest
+        ? summary(latest, [latest.status, timeFor(latest.created_at)].filter(Boolean).join(" · "))
+        : "No non-cancelled requests today.";
+    const sold = menu.filter(i => activeMenu.some(a=>a.id===i.id) || completed.some(o=>Number(o.qty?.[i.id])>0) || refunds.some(r=>Number(r.qty?.[i.id])>0)).map(i => i.name + ": " + (completed
+        .reduce((sum, o) => sum + (Number(o.qty?.[i.id]) || 0), 0) - refunds
+        .reduce((sum, r) => sum + (Number(r.qty?.[i.id]) || 0), 0))).join(" · ");
+    $("soldItems").textContent="Items sold: "+sold;
+    $("earlierOrders").hidden=true;
+    $("earlierOrderList").innerHTML="";
+    $("ordersRefreshed").textContent = "Updated: " + new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })
+        + (canTrackCompletion ? "" : " · Run sales-restart-update.sql to record completion times.");
+}
+
+let ownerVersion = 0, loadVersion = 0, restarting = false, searchVersion = 0, recordingReturn = false;
+function orderColumns(withCompletion = true) {
+    return "id,name,qty,total,status,created_at,promo_code,promo_version,payment_method,pickup_code,requested_payment_method" + (withCompletion ? ",completed_at" : "")
+        + (returnsAvailable ? ",biryani_order_returns(id,qty,amount,returned_at,is_full)" : "");
+}
+async function searchCustomers() {
+    const name = $("customerSearch").value.trim();
+    const version = ++searchVersion, authVersion = ownerVersion;
+    const current = () => version === searchVersion && authVersion === ownerVersion;
+    $("customerResults").innerHTML = "";
+    if (!name) { $("customerSearchMessage").textContent = ""; return; }
+    $("customerSearchMessage").textContent = "Searching all dates…";
+    try {
+        const escaped = name.replace(/[\\%_]/g, c => "\\" + c);
+        const orders = [];
+        for (let offset = 0; current(); offset += 250) {
+            const code=/^SV-[0-9A-F]{10}$/i.test(name); const numericCode=/^[1-9][0-9]{0,18}$/.test(name);
+            let request=fb.from("orders").select(orderColumns());
+            const fullId=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(name);
+            const shortId=/^#?[0-9a-f]{8}$/i.test(name);
+            request=code?request.eq("pickup_code",name.toUpperCase()):numericCode?request.or("pickup_code.eq."+name+",name.ilike.%"+name+"%"+(shortId?",order_lookup_ref.eq."+name:"")):fullId?request.eq("id",name.toLowerCase()):shortId?request.or("order_lookup_ref.eq."+name.replace(/^#/,"").toLowerCase()+",name.ilike.%"+name.replace(/^#/,"")+"%"):request.ilike("name", "%" + escaped + "%");
+            const { data, error } = await request.order("created_at", { ascending: false }).order("id")
+                .range(offset, offset + 249);
+            if (error) throw error;
+            orders.push(...data);
+            if (data.length < 250) break;
+        }
+        if (!current()) return;
+        $("customerSearchMessage").textContent = orders.length + " matching orders across all dates.";
+        $("customerResults").innerHTML = orders.map(renderOrder).join("");
+    } catch (err) {
+        if (current()) $("customerSearchMessage").textContent = "Could not search customer orders.";
+    }
+}
+$("customerSearchForm").addEventListener("submit", e => { e.preventDefault(); if (fb) searchCustomers(); });
+$("clearCustomerSearch").addEventListener("click", () => { $("customerSearch").value = ""; searchCustomers(); });
+
+async function recordReturn(e) {
+    const button = e.target.closest("button[data-record-return]");
+    if (!button || !fb || !returnsAvailable || recordingReturn) return;
+    const card = button.closest("article");
+    const qty = {};
+    let amount = 0;
+    for (const input of card.querySelectorAll("input[data-return-item]")) {
+        const item = menu.find(i => i.id === input.dataset.returnItem);
+        const max = Number(input.max);
+        const n = button.dataset.recordReturn === "all" ? max : Number(input.value);
+        if (!item || !Number.isInteger(n) || n < 0 || n > max) {
+            $("adminMessage").textContent = "Enter a valid return quantity.";
+            return;
+        }
+        if (n > 0) { qty[item.id] = n; amount += Number(input.dataset.unit || item.price) * n; }
+    }
+    if (!amount) { $("adminMessage").textContent = "Select at least one item to return."; return; }
+    if (!window.confirm("Record a " + money(amount) + " return? This updates sales totals, but does not send money.")) return;
+    const version = ownerVersion;
+    recordingReturn = true;
+    button.disabled = true;
+    try {
+        const { error } = await fb.from("biryani_order_returns").insert({ order_id: button.dataset.id, qty });
+        if (error) throw error;
+        if (version === ownerVersion) {
+            await loadOrders(version);
+            if ($("customerSearch").value.trim()) await searchCustomers();
+            $("adminMessage").textContent = "Recorded return: " + money(amount) + ".";
+        }
+    } catch (err) {
+        if (version === ownerVersion) $("adminMessage").textContent =
+            "Could not record return. Refresh and check the remaining quantities, or confirm the database update.";
+        console.error("Return not recorded", err?.code, err?.message);
+    } finally {
+        recordingReturn = false;
+        button.disabled = false;
+    }
+}
+async function loadOrders(version) {
+    const request = ++loadVersion;
+    let day = salesDay();
+    const current = () => version === ownerVersion && request === loadVersion;
+    $("refreshOrders").disabled = true;
+    async function fetchRows(withCompletion) {
+        const columns = orderColumns(withCompletion);
+        const rows = [];
+        const startISO = day.restartISO || day.start.toISOString(), endISO = day.end.toISOString();
+        const inDay = column => "and(" + column + ".gte." + startISO + "," + column + ".lt." + endISO + ")";
+        const filters = [inDay("created_at"), "and(created_at.lt." + startISO
+            + ",status.in.(pending,accepted))"];
+        if (withCompletion) filters.push(inDay("completed_at"));
+        filters.push("status.eq.accepted");
+        for (let start = 0; current(); start += 500) {
+            const { data, error } = await fb.from("orders").select(columns).or(filters.join(","))
+                .order("created_at", { ascending: false }).order("id").range(start, start + 499);
+            if (error) throw error;
+            rows.push(...data);
+            if (data.length < 500) break;
+        }
+        return rows;
+    }
+    try {
+        const reset = await fb.from("biryani_dashboard_restarts").select("restart_at").maybeSingle();
+        if (reset.error && !["PGRST205", "42P01"].includes(reset.error.code)) throw reset.error;
+        const canRestart = !reset.error;
+        day = applyRestart(day, reset.data?.restart_at);
+        let canTrackCompletion = true, rows;
+        const refunds = [];
+        returnsAvailable = true;
+        for (let offset = 0; current(); offset += 500) {
+            const { data, error } = await fb.from("biryani_order_returns").select("id,qty,amount,returned_at")
+                .gte("returned_at", day.restartISO || day.start.toISOString()).lt("returned_at", day.end.toISOString())
+                .order("returned_at").order("id").range(offset, offset + 499);
+            if (error) {
+                if (["PGRST205", "42P01"].includes(error.code)) { returnsAvailable = false; break; }
+                throw error;
+            }
+            refunds.push(...data);
+            if (data.length < 500) break;
+        }
+        try { rows = await fetchRows(true); }
+        catch (err) {
+            if (!["42703", "PGRST204"].includes(err?.code)
+                || ![err?.message, err?.details, err?.hint].join(" ").includes("completed_at")) throw err;
+            canTrackCompletion = false;
+            rows = await fetchRows(false);
+        }
+        if (!current()) return;
+        renderOrders(rows, canTrackCompletion, day, refunds);
+        if (!returnsAvailable) $("ordersRefreshed").textContent += " · Run customer-returns-update.sql to enable returns.";
+        $("restartDashboard").disabled = !canRestart || restarting;
+        if (currentAccess==="owner" && !canRestart && canTrackCompletion) $("ordersRefreshed").textContent += " · Run sales-restart-update.sql to enable Restart.";
+        $("adminMessage").textContent = "";
+    } catch (err) {
+        if (current()) $("adminMessage").textContent = "Could not load requests. Check Supabase setup and access.";
+    } finally {
+        if (current()) $("refreshOrders").disabled = false;
+    }
+}
+$("refreshOrders").addEventListener("click", () => { if (fb) loadOrders(ownerVersion); });
+$("restartDashboard").addEventListener("click", async () => {
+    if (!fb || currentAccess!=="owner" || restarting || $("restartDashboard").disabled) return;
+    if (!window.confirm("Restart today's dashboard from zero? Existing orders will be kept.")) return;
+    const version = ownerVersion;
+    restarting = true;
+    $("restartDashboard").disabled = true;
+    try {
+        const { error } = await fb.rpc("biryani_restart_dashboard");
+        if (error) throw error;
+        if (version === ownerVersion) {
+            restarting = false;
+            await loadOrders(version);
+        }
+    } catch (err) {
+        if (version === ownerVersion) {
+            $("adminMessage").textContent = "Could not restart the dashboard. No orders were deleted.";
+            $("restartDashboard").disabled = false;
+        }
+    } finally { restarting = false; }
+});
+function ownerChanged(user) { const version = ++ownerVersion; displayedOrders.clear(); recentlyAcceptedId=null; if($("ownerFoodDialog").open)$("ownerFoodDialog").close(); if (stopOrders) clearInterval(stopOrders); stopOrders = null; $("loginForm").classList.toggle("hidden", !!user); $("admin").classList.toggle("hidden", !user); $("adminMessage").textContent = ""; $("orders").innerHTML = ""; $("customerSearch").value = ""; searchCustomers(); if (user) { loadOrders(version); stopOrders = setInterval(() => { if (!$("refreshOrders").disabled && !recordingReturn && !document.querySelector("#admin .order-card details[open]")&&!paymentDialog.open&&!acceptPaymentDialog.open&&!updatingMethods.size) loadOrders(version); }, 10000); } }
+$("loginForm").addEventListener("submit", async e => { e.preventDefault(); if (!fb) return; try { const { error } = await fb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value }); $("password").value = ""; if (error) throw error; $("adminMessage").textContent = ""; } catch (err) { $("password").value = ""; $("adminMessage").textContent = "Sign-in failed. Check your details and setup."; } });
+$("logout").addEventListener("click", async () => { if (fb) await fb.auth.signOut(); });
+const acceptPaymentDialog=$("acceptPaymentDialog");
+function chooseAcceptMethod(order){
+ if(!order||acceptPaymentDialog.open)return Promise.resolve(undefined);
+ const preference=order.requested_payment_method;
+ $("acceptPaymentPrompt").textContent=order.name+" · Customer preference: "+(preference==="cash"?"Cash":preference==="upi"?"UPI":"Not selected");
+ for(const b of acceptPaymentDialog.querySelectorAll("[data-accept-method]"))b.classList.toggle("preferred",b.dataset.acceptMethod===preference);
+ acceptPaymentDialog.returnValue="back";
+ return new Promise(resolve=>{acceptPaymentDialog.addEventListener("close",()=>{const value=acceptPaymentDialog.returnValue;resolve(["cash","upi"].includes(value)?value:value==="unknown"?null:undefined)},{once:true});acceptPaymentDialog.showModal();});
+}
+$("acceptPaymentClose").addEventListener("click",()=>acceptPaymentDialog.close("back"));
+$("acceptPaymentBack").addEventListener("click",()=>acceptPaymentDialog.close("back"));
+acceptPaymentDialog.addEventListener("click",e=>{const b=e.target.closest("[data-accept-method]");if(b)acceptPaymentDialog.close(b.dataset.acceptMethod);});
+const paymentDialog=$("paymentDialog");
+function choosePayment(order){
+ if(!order||paymentDialog.open)return Promise.resolve(undefined);
+ $("paymentPrompt").textContent=order.name+" · "+money(order.total)+(order.requested_payment_method?" · Preference: "+order.requested_payment_method.toUpperCase():"");
+ paymentDialog.returnValue="back";
+ return new Promise(resolve=>{
+  paymentDialog.addEventListener("close",()=>{const value=paymentDialog.returnValue;resolve(["cash","upi"].includes(value)?value:value==="unknown"?null:undefined)},{once:true});
+  paymentDialog.showModal();
+ });
+}
+$("paymentClose").addEventListener("click",()=>paymentDialog.close("back"));
+$("paymentCancel").addEventListener("click",()=>paymentDialog.close("back"));
+paymentDialog.addEventListener("click",e=>{const button=e.target.closest("button[data-choose-payment]");if(button)paymentDialog.close(button.dataset.choosePayment);});
+document.addEventListener("click",async e=>{
+ const button=e.target.closest("button[data-record-payment]");if(!button||!fb||!displayedOrders.has(button.dataset.recordPayment))return;
+ const order=displayedOrders.get(button.dataset.recordPayment);
+ if(order.status!=="completed")return;
+ const method=await choosePayment(order);if(method===undefined)return;
+ button.disabled=true;
+ try{
+  let req=fb.from("orders").update({payment_method:method}).eq("id",order.id).eq("status","completed");
+  req=order.payment_method?req.eq("payment_method",order.payment_method):req.is("payment_method",null);
+  const {data,error}=await req.select("id");if(error)throw error;
+  if(!data?.length){$("adminMessage").textContent="Order has changed. Refresh and check.";return;}
+  await loadOrders(ownerVersion);if($("customerSearch").value.trim())await searchCustomers();
+ }catch(err){$("adminMessage").textContent="Payment method could not be recorded. Please check and retry.";}
+ finally{button.disabled=false;}
+});
+const updatingMethods=new Set();
+document.addEventListener("click",async e=>{
+ const button=e.target.closest("button[data-method-choice][data-order]");if(!button||!fb)return;
+ const id=button.dataset.order,method=button.dataset.methodChoice,order=displayedOrders.get(id);
+ if(!order||!["pending","accepted"].includes(order.status)||!["cash","upi"].includes(method)||updatingMethods.has(id)||order.requested_payment_method===method)return;
+ updatingMethods.add(id);
+ const buttons=button.closest("article").querySelectorAll("button[data-method-choice],button[data-status]");buttons.forEach(b=>b.disabled=true);
+ try{
+  let req=fb.from("orders").update({requested_payment_method:method}).eq("id",id).eq("status",order.status);
+  req=order.requested_payment_method?req.eq("requested_payment_method",order.requested_payment_method):req.is("requested_payment_method",null);
+  const {data,error}=await req.select("id");if(error)throw error;
+  if(data?.length)order.requested_payment_method=method;
+  await loadOrders(ownerVersion);if($("customerSearch").value.trim())await searchCustomers();
+ }catch(err){$("adminMessage").textContent="Could not change the payment method. Refresh and try again.";}
+ finally{updatingMethods.delete(id);buttons.forEach(b=>b.disabled=false);}
+});
+async function changeOrderStatus(e) {
+    const b = e.target.closest("button[data-id][data-status]");
+    if (!b || !fb || b.disabled) return;
+    const status = b.dataset.status;
+    if (!["accepted", "cancelled", "completed"].includes(status)) return;
+    if (status === "cancelled" && !window.confirm("Cancel this order?")) return;
+    const previous = b.dataset.previous;
+    if (!((previous === "pending" && ["accepted", "cancelled"].includes(status))
+       || (previous === "accepted" && ["completed", "cancelled"].includes(status)))) return;
+    if(updatingMethods.has(b.dataset.id))return;
+    const selectedOrder=displayedOrders.get(b.dataset.id);
+    const method=selectedOrder?.requested_payment_method;
+    if((status==="accepted"||status==="completed")&&!["cash","upi"].includes(method)){
+        $("adminMessage").textContent="Select Cash or UPI on this order first.";return;
+    }
+    const payload={status};
+    if(status==="completed")payload.payment_method=method;
+    const version = ownerVersion;
+    const buttons = [...(b.closest("article")?.querySelectorAll("button[data-status]") ?? [b])];
+    buttons.forEach(button => button.disabled = true);
+    try {
+        let request=fb.from("orders").update(payload).eq("id", b.dataset.id).eq("status", previous);
+        if(status==="accepted"||status==="completed")request=request.eq("requested_payment_method",method);
+        const {data,error}=await request.select("id");
+        if (error) throw error;
+        if(data?.length&&status==="accepted")recentlyAcceptedId=String(b.dataset.id);
+        await loadOrders(version);
+        if(data?.length&&status==="accepted"&&version===ownerVersion)$("acceptedQueue").scrollIntoView({block:"start",behavior:"smooth"});
+        if (version === ownerVersion && $("customerSearch").value.trim()) await searchCustomers();
+        if (version === ownerVersion && !data?.length) $("adminMessage").textContent = "This order has already changed. Check its current status.";
+    } catch (err) {
+        console.error("Order status update failed", err?.code, err?.message);
+        if (version === ownerVersion) $("adminMessage").textContent =
+            status === "cancelled" && err?.code === "23514"
+                ? "Could not cancel this order. Check that sales-restart-update.sql has been applied."
+                : "Could not update this request.";
+    } finally {
+        buttons.forEach(button => button.disabled = false);
+    }
+}
+for (const list of ["orders", "earlierOrderList", "acceptedCustomers", "customerResults", "completedOrders", "cancelledOrders"]) {
+    $(list).addEventListener("click", changeOrderStatus);
+    $(list).addEventListener("click", recordReturn);
+}
+
+const recoveryPage = new URL(location.href).searchParams.get("reset") === "1";
+const initialRecoveryHash = new URLSearchParams(location.hash.slice(1));
+const expectedRecovery = recoveryPage && initialRecoveryHash.get("type") === "recovery";
+let recoveryReady = false;
+const resetStatus = text => { $("resetMessage").textContent = text; };
+const hide = (id, hidden) => $(id).classList.toggle("hidden", hidden);
+const returnToSignIn = () => hide("returnToSignIn", false);
+if (recoveryPage) {
+    hide("loginForm", true);
+    hide("forgotPassword", true);
+    resetStatus("Checking your reset link…");
+}
+function requestMode(open) {
+    hide("loginForm", open);
+    hide("forgotPassword", open);
+    hide("partnerOpen", open);
+    hide("requestResetForm", !open);
+    resetStatus("");
+    if (open) { $("resetEmail").value = $("email").value.trim(); $("resetEmail").focus(); }
+    else { $("email").focus(); }
+}
+$("forgotPassword").addEventListener("click", () => requestMode(true));
+$("backToLogin").addEventListener("click", () => requestMode(false));
+$("requestResetForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!fb || $("sendReset").disabled) return;
+    if (location.protocol !== "https:") {
+        resetStatus("Open the published HTTPS owner page to send a reset link.");
+        return;
+    }
+    $("sendReset").disabled = true;
+    resetStatus("Requesting reset link…");
+    try {
+        const redirectTo = new URL("./owner.html?reset=1", location.href).href;
+        const { error } = await fb.auth.resetPasswordForEmail($("resetEmail").value.trim(), { redirectTo });
+        if (error) throw error;
+        resetStatus("If this email is registered, check its inbox or spam folder for the reset link.");
+    } catch {
+        resetStatus("Could not request the link. Wait a minute and try again.");
+    } finally {
+        $("sendReset").disabled = false;
+    }
+});
+$("newPasswordForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!fb || !recoveryReady || $("saveOwnerPassword").disabled) return;
+    const password = $("newOwnerPassword").value;
+    if (password.length < 8) { resetStatus("Use at least 8 characters."); return; }
+    if (password !== $("confirmOwnerPassword").value) { resetStatus("The passwords don’t match."); return; }
+    $("saveOwnerPassword").disabled = true;
+    try {
+        const { error } = await fb.auth.updateUser({ password });
+        if (error) throw error;
+        recoveryReady = false;
+        $("newPasswordForm").reset();
+        hide("newPasswordForm", true);
+        resetStatus("Password changed. Sign in with your new password.");
+        returnToSignIn();
+        try { await fb.auth.signOut({ scope: "local" }); } catch {}
+    } catch (error) {
+        if (error?.code === "same_password") resetStatus("Choose a password different from your old password.");
+        else if (error?.code === "weak_password") resetStatus("That password is too weak. Try a longer, unique password.");
+        else resetStatus("Could not save your password. If the link expired, request a new one.");
+    } finally {
+        $("saveOwnerPassword").disabled = false;
+    }
+});
+function clearRecoveryTokens() {
+    history.replaceState(null, "", location.pathname + "?reset=1");
+}
+async function initRecovery() {
+    if (!expectedRecovery) {
+        clearRecoveryTokens();
+        resetStatus("This reset link is invalid or has expired. Request a new one from sign in.");
+        returnToSignIn();
+        return;
+    }
+    const { data, error } = await fb.auth.getSession();
+    clearRecoveryTokens();
+    if (error || !data?.session) {
+        resetStatus("This reset link is invalid or has expired. Request a new one from sign in.");
+        returnToSignIn();
+        return;
+    }
+    recoveryReady = true;
+    resetStatus("Choose a new password for your owner account.");
+    hide("newPasswordForm", false);
+    $("newOwnerPassword").focus();
+}
+
+let currentAccess = "none", authRender = 0, activeUser = null, previousUser = null, partnerTimer = null;
+let reviewLink = new URL(location.href).searchParams.get("review") === "1";
+let pendingPartnerLink = new URL(location.href).searchParams.get("partner") === "1"
+    && initialRecoveryHash.get("type") === "signup";
+const tellPartner = value => { $("partnerMessage").textContent = value; };
+async function sendPartnerNotice(id) {
+    try {
+        const {data,error} = await fb.functions.invoke("biryani-partner-mail",{body:{request_id:id}});
+        return !error && data?.sent === true;
+    } catch { return false; }
+}
+function launchPartnerSignup(open) {
+    hide("partnerSignup", !open);
+    hide("loginForm", open);
+    hide("forgotPassword", open);
+    hide("partnerOpen", open);
+    if (open) $("partnerEmail").focus();
+}
+function partnerButton(node,label,handler) {
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="secondary";
+    button.textContent=label;
+    button.addEventListener("click",async () => {
+        button.disabled=true;
+        try { await handler(); }
+        catch { tellPartner("Could not finish that action. Try again."); }
+        finally { button.disabled=false; }
+    });
+    node.append(button);
+}
+function renderPartnerRequests(records) {
+    const list=$("partnerList");
+    list.replaceChildren();
+    for (const record of records || []) {
+        const row=document.createElement("div");
+        const heading=document.createElement("p");
+        heading.textContent=record.email+" · "+record.state;
+        row.append(heading);
+        for (const [label,decision] of record.state==="pending"
+              ? [["Approve","approved"],["Reject","rejected"]] : [["Remove access","revoked"]]) {
+            partnerButton(row,label,async () => {
+                const {error}=await fb.rpc("bp_review_partner",{p_id:record.id,p_decision:decision});
+                if (error) { tellPartner("This request could not be changed. Refresh and check the permitted email."); return; }
+                const sent=decision==="approved" ? await sendPartnerNotice(record.id) : false;
+                await refreshPartnerAccess(activeUser,false);
+                tellPartner(decision==="approved" ? (sent ? "Approved. Confirmation email sent." :
+                    "Approved. Confirmation email not confirmed; retry below.") :
+                    decision==="revoked" ? "Partner access removed." : "Request rejected.");
+            });
+        }
+        if (record.notice_pending) partnerButton(row,"Retry email",async () => {
+            const sent=await sendPartnerNotice(record.id);
+            await refreshPartnerAccess(activeUser,false);
+            tellPartner(sent ? "Email sent." : "Email not confirmed. Check email setup or refresh.");
+        });
+        list.append(row);
+    }
+}
+async function refreshPartnerAccess(user,clearmessage) {
+    const version=++authRender;
+    activeUser=user || null;
+    if (clearmessage) tellPartner("");
+    const changed=previousUser!==(user?.id || null);
+    previousUser=user?.id || null;
+    if (changed || !user) ownerChanged(null);
+    if (partnerTimer && (changed || !user)) { clearInterval(partnerTimer); partnerTimer=null; }
+    hide("loginForm",!!user);
+    hide("forgotPassword",!!user);
+    if (!user && (!$("requestResetForm").classList.contains("hidden") || !$("partnerSignup").classList.contains("hidden"))) {
+        hide("loginForm",true); hide("forgotPassword",true); hide("partnerOpen",true); return;
+    }
+    hide("requestResetForm",true);
+    hide("partnerOpen",!!user);
+    hide("partnerSignup",true);
+    hide("partnerWait",true);
+    hide("partnerReview",true);
+    if (!user) { currentAccess="none"; return; }
+    const {data,error}=await fb.rpc("bp_access_status");
+    if (version!==authRender) return;
+    if (error) {
+        if(currentAccess!=="none") ownerChanged(null);
+        if (partnerTimer) { clearInterval(partnerTimer); partnerTimer=null; }
+        currentAccess="none";
+        hide("loginForm",true); hide("partnerWait",false); hide("partnerAsk",true);
+        tellPartner("Partner access setup could not be checked. Try again or sign out.");
+        return;
+    }
+    if (data.role==="owner" || data.role==="partner") {
+        if(changed || currentAccess!==data.role || $("admin").classList.contains("hidden")) {
+            currentAccess=data.role; ownerChanged(user);
+        }
+        hide("restartDashboard",currentAccess!=="owner");
+        if (currentAccess==="partner" && !partnerTimer) partnerTimer=setInterval(()=>{
+            if (activeUser && currentAccess==="partner" && !recordingReturn)
+                refreshPartnerAccess(activeUser,false).catch(()=>{});
+        },15000);
+        if (currentAccess==="owner") {
+            hide("partnerReview",false);
+            $("eligibleEmail").value=data.eligible_email || "";
+            renderPartnerRequests(data.requests);
+            if (reviewLink) { reviewLink=false; $("partnerReview").scrollIntoView({block:"start"}); }
+        }
+    } else {
+        currentAccess="none"; ownerChanged(null); hide("loginForm",true);
+        if (partnerTimer) { clearInterval(partnerTimer); partnerTimer=null; }
+        hide("partnerWait",false);
+        hide("partnerAsk",data.state==="rejected" || data.state==="revoked");
+        if (clearmessage) tellPartner(data.state==="pending" ? "Awaiting main-owner approval. You do not have shop access yet." :
+           data.state==="rejected" || data.state==="revoked" ? "You do not have shop access. Contact the main owner." :
+           "Sign-in succeeded. Request partner access to continue.");
+        if (pendingPartnerLink) {
+            pendingPartnerLink=false;
+            history.replaceState(null,"",location.pathname);
+            await requestPartner();
+        }
+    }
+}
+async function requestPartner() {
+    const {data,error}=await fb.rpc("bp_request_partner");
+    if (error) { tellPartner("Request not sent. Verify your email and check that the main owner enabled that exact address."); return; }
+    const sent=await sendPartnerNotice(data);
+    await refreshPartnerAccess(activeUser,false);
+    tellPartner(sent ? "Request saved. The main owner was emailed." :
+        "Request saved. Owner email delivery was not confirmed; the request is visible in the Owner Dashboard.");
+}
+$("partnerOpen").addEventListener("click",()=>launchPartnerSignup(true));
+$("partnerBack").addEventListener("click",()=>launchPartnerSignup(false));
+$("partnerSignup").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if (!fb || location.protocol!=="https:") { tellPartner("Use the published Owner Dashboard."); return; }
+    const button=e.currentTarget.querySelector("button[type=submit]");
+    if (button.disabled) return;
+    button.disabled=true;
+    try {
+        const email=$("partnerEmail").value.trim();
+        const password=$("partnerPassword").value;
+        const {error}=await fb.auth.signUp({email,password,options:{emailRedirectTo:new URL("./owner.html?partner=1",location.href).href}});
+        $("partnerPassword").value="";
+        tellPartner(error ? "Could not start verification. If you have an account, sign in; otherwise check with the owner." :
+            "If your account needs verification, open the link in your email. Already verified? Sign in and request access.");
+    } catch { $("partnerPassword").value=""; tellPartner("Could not start verification."); }
+    finally {button.disabled=false;}
+});
+$("partnerAsk").addEventListener("click",async ()=>{
+    $("partnerAsk").disabled=true;
+    try { await requestPartner(); } catch { tellPartner("Could not load the request. Try again."); }
+    finally { $("partnerAsk").disabled=false; }
+});
+$("partnerRefresh").addEventListener("click",()=>refreshPartnerAccess(activeUser,true).catch(()=>tellPartner("Could not check approval.")));
+$("partnerOut").addEventListener("click",()=>fb.auth.signOut());
+$("partnerEligible").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const email=$("eligibleEmail").value.trim();
+    try {
+        const {error}=await fb.rpc("bp_set_eligible",{p_email:email});
+        tellPartner(error ? "Could not save. Check the email and reject or remove any previous active partner first." : "Allowed email saved. No access is granted until approval.");
+    } catch { tellPartner("Could not save the allowed email."); }
+});
+$("partnerReopen").addEventListener("click",async ()=>{
+    try {
+        const {error}=await fb.rpc("bp_reopen_partner");
+        tellPartner(error ? "Save the permitted email first." : "That email can request access again.");
+    } catch { tellPartner("Could not reopen the request."); }
+});
+async function connect() {
+    if (!config.url || !config.key) return;
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    fb = createClient(config.url, config.key, {
+        auth: {
+            flowType: "implicit",
+            detectSessionInUrl: expectedRecovery || pendingPartnerLink,
+            persistSession: !recoveryPage,
+            autoRefreshToken: !recoveryPage
+        }
+    });
+    $("setupNotice").textContent = "";
+    $("orderMessage").textContent = "";
+    if (recoveryPage) { await initRecovery(); return; }
+    $("loginForm").querySelector("button").disabled = false;
+    $("forgotPassword").disabled = false;
+    fb.auth.onAuthStateChange((event,session)=>setTimeout(()=>{
+        refreshPartnerAccess(session?.user,true).catch(()=>tellPartner("Could not check access. Please retry."));
+    },0));
+    renderCart();
+}
+connect().catch(() => {
+    fb = null;
+    if (recoveryPage) {
+        clearRecoveryTokens();
+        resetStatus("Could not open the reset link. Go back and request a new one.");
+        returnToSignIn();
+        return;
+    }
+    $("setupNotice").textContent = "Could not connect to Supabase.";
+    $("loginForm").querySelector("button").disabled = true;
+    $("forgotPassword").disabled = true;
+    $("orderMessage").textContent = "Live ordering is unavailable.";
+    renderCart();
+});
+</script>
+</body>
+</html>
